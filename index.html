@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Relógio Digital </title>
+  <style>
+  body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: linear-gradient(135deg, #ffd6ec, #ffb6c1);
+    color: #fff;
+    font-family: 'Poppins', sans-serif;
+    text-align: center;
+  }
+
+  .clock {
+    font-size: 4em;
+    font-weight: bold;
+    background: rgba(255, 255, 255, 0.2);
+    padding: 20px 50px;
+    border-radius: 20px;
+    box-shadow: 0 0 25px rgba(255, 182, 193, 0.6);
+    color: #c71585; /* Rosa escuro */
+  }
+
+  .date {
+    margin-top: 20px;
+    font-size: 1.5em;
+    background: rgba(255, 255, 255, 0.15);
+    padding: 10px 30px;
+    border-radius: 15px;
+    box-shadow: 0 0 15px rgba(255, 182, 193, 0.5);
+    color: #c71585; /* Rosa escuro */
+  }
+</style>
+
+</head>
+<body>
+
+  <div class="clock" id="relogio">00:00:00</div>
+  <div class="date" id="data">Segunda, 06 de Outubro de 2025</div>
+
+  <script>
+    function atualizarRelogio() {
+      const agora = new Date(
+        new Date().toLocaleString("en-US", { timeZone: "America/Sao_Paulo" })
+      );
+
+      const horas = String(agora.getHours()).padStart(2, '0');
+      const minutos = String(agora.getMinutes()).padStart(2, '0');
+      const segundos = String(agora.getSeconds()).padStart(2, '0');
+
+      document.getElementById('relogio').textContent = `${horas}:${minutos}:${segundos}`;
+
+      const diasSemana = ["Domingo", "Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado"];
+      const meses = [
+        "Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho",
+        "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"
+      ];
+
+      const diaSemana = diasSemana[agora.getDay()];
+      const dia = String(agora.getDate()).padStart(2, '0');
+      const mes = meses[agora.getMonth()];
+      const ano = agora.getFullYear();
+
+      document.getElementById('data').textContent = `${diaSemana}, ${dia} de ${mes} de ${ano}`;
+    }
+
+    setInterval(atualizarRelogio, 1000);
+    atualizarRelogio();
+  </script>
+
+</body>
+</html>
